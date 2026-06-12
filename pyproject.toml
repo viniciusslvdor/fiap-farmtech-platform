@@ -1,0 +1,19 @@
+[project]
+name = "farmtech-platform"
+version = "1.0.0"
+description = "Plataforma integrada de gestao agricola com monitoramento, analitica e alertas AWS"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.40.0,<2.0.0",
+    "pandas>=2.2.0,<3.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "plotly>=5.22.0,<7.0.0",
+    "scikit-learn>=1.5.0,<2.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "boto3>=1.35.0,<2.0.0"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
