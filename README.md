@@ -1,41 +1,39 @@
 # FIAP - Faculdade de Informática e Administração Paulista
 
 <p align="center">
-<a href= "https://www.fiap.com.br/"><img src="assets/logo-fiap.png" alt="FIAP - Faculdade de Informática e Administração Paulista" border="0" width=40% height=40%></a>
+<a href= "https://www.fiap.com.br/"><img src="assets/branding/logo-fiap.png" alt="FIAP - Faculdade de Informática e Administração Paulista" border="0" width=40% height=40%></a>
 </p>
 
 <br>
 
-# FarmTech Platform - Sistema Simples para Gestão Agrícola
+# FarmTech Platform - Simple Agricultural Management System
 
-## Grupo de Desenvolvimento
-
-## Integrantes:
+## Members:
 - Vinicius Salvador RM567159
 
-### Tutor(a)
+### Tutor
 - Sabrina Otoni
 
-## Professores:
-### Coordenador(a)
+## Professors:
+### Coordinator
 - André Godoi Chiovato
 
-## Descrição
+## Description
 
-Plataforma integrada de gestão agrícola desenvolvida em Streamlit, consolidando funcionalidades bem simples das fases anteriores do projeto FIAP FarmTech.
+FarmTech Platform is an integrated agricultural management platform built with Streamlit, consolidating simple functionality from previous phases of the FIAP FarmTech project.
 
-O próposito é demonstrar uma arquitetura modular e integrada, onde cada módulo é responsável por um aspecto específico da gestão agrícola, mas todos colaboram para fornecer uma visão unificada e insights acionáveis para os agricultores. O foco do projeto é a integração e visualização dos dados com Streamlit.
+The purpose is to demonstrate a modular and integrated architecture, where each module is responsible for a specific aspect of farm management, but all of them work together to provide a unified view and actionable insights for farmers. The focus of the project is data integration and visualization with Streamlit.
 
-## Módulos integrados
+## Integrated modules
 
-- Gestão agrícola de culturas e talhões.
-- Monitoramento operacional de sensores e irrigação.
-- Análises climáticas e de solo.
-- Analítica de produtividade e indicadores integrados.
-- Predições de rendimento agrícola com Machine Learning.
-- Sistema de alertas com histórico local e publicação via AWS SNS.
+- Farm management for crops and plots.
+- Operational monitoring of sensors and irrigation.
+- Climate and soil analysis.
+- Productivity analytics and integrated indicators.
+- Crop yield prediction with Machine Learning.
+- Alert system with local history and publishing through AWS SNS.
 
-## Arquitetura
+## Architecture
 
 ```text
 src/
@@ -55,32 +53,32 @@ src/
 └── config/
 ```
 
-## Integração entre módulos
+## Integration between modules
 
-- Dados climáticos alimentam o motor de recomendação de irrigação.
-- Irrigação e solo impactam os indicadores de produtividade.
-- Produtividade histórica alimenta o modelo preditivo.
-- Eventos dos módulos geram alertas centralizados e histórico auditável.
+- Climate data feeds the irrigation recommendation engine.
+- Irrigation and soil conditions impact productivity indicators.
+- Historical productivity feeds the predictive model.
+- Events from each module generate centralized, auditable alerts.
 
-## Dados do projeto
+## Project data
 
-Os dados usados pela plataforma são gerados localmente por script e salvos na pasta `data/`:
+The data used by the platform is generated locally by a script and saved to the `data/` folder:
 
 - `data/farm_management.csv`
 - `data/crop_yield.csv`
 - `data/sensor_stream.csv`
 
-Script de geração:
+Generation script:
 
 ```bash
 poetry run python scripts/generate_data.py
 ```
 
-## Sistema de alertas AWS SNS
+## AWS SNS alert system
 
-A plataforma suporta envio de alertas para AWS SNS (e-mail e opcionalmente SMS) e registra cada evento em banco SQLite local.
+The platform supports sending alerts to AWS SNS (email and optionally SMS) and logs every event in a local SQLite database.
 
-Variáveis esperadas no `.env`:
+Expected variables in `.env`:
 
 - `AWS_REGION`
 - `AWS_SNS_TOPIC_ARN`
@@ -88,40 +86,39 @@ Variáveis esperadas no `.env`:
 - `ALERT_SMS`
 - `ENABLE_AWS_SNS`
 
-Quando `ENABLE_AWS_SNS=true`, o bootstrap tenta garantir inscrições de e-mail/SMS configuradas.
+When `ENABLE_AWS_SNS=true`, the bootstrap process attempts to ensure the configured email/SMS subscriptions exist.
 
-## Execução
+## Running the project
 
-1. Instale dependências:
+1. Install dependencies:
 
 ```bash
 poetry install
 ```
 
-2. Configure variáveis de ambiente (opcional para SNS):
+2. Configure environment variables (optional, needed for SNS):
 
 ```bash
 copy .env.example .env
 ```
 
-3. Gere a base de dados local:
+3. Generate the local data:
 
 ```bash
 poetry run python scripts/generate_data.py
 ```
 
-4. Execute a dashboard:
+4. Run the dashboard:
 
 ```bash
 poetry run streamlit run src/app.py
 ```
 
-## Observações
+## Notes
 
-- Se SNS estiver desativado (`ENABLE_AWS_SNS=false`), os alertas continuam sendo registrados e exibidos na dashboard.
-- Para recebimento por e-mail/SMS, confirme a inscrição enviada pelo SNS.
+- If SNS is disabled (`ENABLE_AWS_SNS=false`), alerts are still logged and shown on the dashboard.
+- To receive alerts by email/SMS, confirm the subscription sent by SNS.
 
+## License
 
-## Licença
-
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/agodoi/template">MODELO GIT FIAP</a> por <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://fiap.com.br">Fiap</a> está licenciado sobre <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/agodoi/template">FIAP GIT MODEL</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://fiap.com.br">Fiap</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
